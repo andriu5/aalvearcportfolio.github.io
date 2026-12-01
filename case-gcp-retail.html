@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multi-country Retail Data Platform on GCP | Andrés Alvear</title>
+<meta name="description" content="Case study: a sales and inventory data platform for Chile, Colombia and Peru on Google Cloud, with PySpark, BigQuery, Airflow and Data Studio, deployed and validated against a local simulator." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">AA</span>Andrés Alvear</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work"><span class="num">01</span>Work</a>
+      <a href="index.html#about"><span class="num">02</span>About</a>
+      <a href="index.html#skills"><span class="num">03</span>Skills</a>
+      <a href="index.html#contact"><span class="num">04</span>Contact</a>
+    </nav>
+    <div class="icon-links">
+      <a href="https://www.linkedin.com/in/andres-alvear-028bb01ba/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://github.com/andriu5" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="case">
+  <a class="back" href="index.html#work">← All projects</a>
+  <header class="major">
+    <span class="date">2026 · Capstone, Data Engineering and AI with GCP (Smart Data)</span>
+    <h1>Multi-country Retail<br />
+    Data Platform on GCP</h1>
+    <p>A batch pipeline that turns messy store and e-commerce data from three countries into a trusted sales and inventory dashboard.<br />
+    Deployed on Google Cloud and validated number by number against a local simulator.</p>
+  </header>
+
+  <a href="images/case_gcp_retail_architecture.png" class="image main"><img src="images/case_gcp_retail_architecture.png" alt="Architecture diagram (in Spanish): on-premise PostgreSQL migrated with DMS to Cloud SQL, Firestore for e-commerce, Cloud Storage as the data lake, Managed Service for Apache Spark, BigQuery staging and gold, data-quality checks and Data Studio, orchestrated by Managed Service for Apache Airflow with Cloud Monitoring alerts" /></a>
+  <h2>At a glance</h2>
+  <div class="table-wrapper">
+    <table class="summary">
+      <tbody>
+        <tr><td><b>Challenge</b></td><td>Give a furniture and home retailer in Chile, Colombia and Peru one daily, trusted view of sales and stock, from store databases and an e-commerce app that disagree on formats and contain bad records.</td></tr>
+        <tr><td><b>Approach</b></td><td>Land raw data in Cloud Storage by country and day, clean and unify it with PySpark on serverless Spark, load BigQuery from staging to gold with an idempotent MERGE, gate publication with data-quality checks and serve Data Studio from gold views. One Airflow DAG per country orchestrates the daily run.</td></tr>
+        <tr><td><b>My contribution</b></td><td>Architecture, synthetic data with realistic defects, the PySpark job, the BigQuery SQL (tables, MERGE, checks and views), the Airflow DAG, a pure-Python local simulator, the deployment on Google Cloud and the dashboard.</td></tr>
+        <tr><td><b>Results</b></td><td>Gold tables matched the simulator row for row, 6 of 6 quality checks passed, re-loading a day added no duplicates and the dashboard flags 26 store-product pairs for restocking.</td></tr>
+        <tr><td><b>Skills</b></td><td>PySpark, BigQuery SQL, Airflow, Cloud Storage, Managed Service for Apache Spark (formerly Dataproc), data quality, idempotent loads, Data Studio.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Context and challenge</h2>
+  <p>The retailer sells through physical stores, each country with its own PostgreSQL database, and through an e-commerce app backed by Firestore. Every country writes the same product code differently (<code>100.029.52</code> in Chile, <code>100-029-52</code> in Peru, <code>10002952</code> in Colombia), point-of-sale systems resend corrected sales, and some records arrive with impossible dates or no product at all.</p>
+  <p>The business needs, every morning and per country, sales in a common currency and how many days of stock each store has left for each product. The data must be reliable enough to act on: a wrong restocking alert costs money.</p>
+
+  <h2>Analysis and solution</h2>
+  <ul>
+    <li><b>Raw zone.</b> Sales, stock and online orders land in Cloud Storage in one folder per country and day, the same layout an incremental extraction from Cloud SQL and an export from Firestore would produce.</li>
+    <li><b>Cleaning with PySpark.</b> One serverless Spark batch per country normalizes the three SKU formats to eight digits, keeps only the latest version of each sale with <code>row_number</code>, sends invalid dates and missing SKUs to a quarantine table instead of dropping them, splits each online order into its items and converts amounts to USD with a broadcast join on the daily exchange rate.</li>
+    <li><b>Gold in BigQuery.</b> Fact tables are partitioned by date, clustered by country, store and SKU, and require a partition filter to keep query cost under control. Sales load with a <code>MERGE</code> on date, country, sale and SKU, so retries and backfills never duplicate rows; stock replaces the day's partition.</li>
+    <li><b>Quality gates.</b> Before publishing, checks compare gold with staging in rows and amounts, keep the quarantine under 5% and reject null SKUs or future dates. If any check fails, the DAG never reaches its <code>published</code> step.</li>
+    <li><b>Orchestration.</b> A DAG factory creates one Airflow DAG per country, scheduled at 03:00 local time with retries and an SLA. In this validation the same steps ran manually, in the same order.</li>
+    <li><b>Dashboard.</b> Two gold views feed Data Studio: daily sales by country, channel and product, and stock coverage, computed as stock divided by the average daily sales of the last 28 days.</li>
+  </ul>
+
+  <h2>My contribution</h2>
+  <p>I designed the architecture and built every piece: the synthetic data generator with deliberate defects, the PySpark job, the BigQuery tables, MERGE, checks and views, the Airflow DAG, and a pure-Python simulator that applies the same rules locally, without cloud credentials. Then I deployed the pipeline on Google Cloud, compared every intermediate result with the simulator and built the dashboard.</p>
+
+  <h2>Results</h2>
+  <ul>
+    <li>Staging received <b>3,705 / 3,859 / 2,236</b> sales rows for Chile, Colombia and Peru, and <b>37 / 51 / 19</b> rows went to quarantine, exactly what the same rules predict.</li>
+    <li>Gold for 28 November held <b>169 / 156 / 90</b> rows, the same as the local simulator, with <b>6 of 6</b> quality checks passing in all three countries.</li>
+    <li>Re-loading the same day left the counts unchanged: the load is <b>idempotent</b>.</li>
+    <li>The <a href="images/case_gcp_retail_dashboard.pdf">dashboard</a> shows <b>3.55 M USD</b> and <b>14.5 k units</b> sold in November, <b>19.6%</b> of revenue online, and <b>26</b> store-product pairs with less than seven days of stock, matching the simulator.</li>
+    <li>The cloud run cost cents: Spark batches of a few minutes and BigQuery queries of a few megabytes.</li>
+  </ul>
+
+  <h2>Lessons learned</h2>
+  <ul>
+    <li>Testing on the real platform finds what a simulator cannot: a SQL block named <code>gold</code> hid the dataset with the same name, and only BigQuery reported it.</li>
+    <li>Dashboards should follow the last load, not the clock: the coverage view used the current date in UTC, so its answer changed with the time of day. It is now anchored to the latest loaded date.</li>
+    <li>Quota and cost shape the design: serverless Spark needs at least 12 vCPUs per batch, so a backfill runs one batch per country for the whole date range instead of 84 daily jobs.</li>
+    <li>Next step: run the full daily orchestration on Managed Service for Apache Airflow, with Cloud SQL and Firestore as live sources.</li>
+  </ul>
+
+  <ul class="actions special">
+    <li><a href="https://github.com/andriu5/gcp-retail-data-platform" class="button">Code on GitHub</a></li>
+    <li><a href="case-fmeco.html" class="button">Next case: Formality ECO</a></li>
+    <li><a href="index.html" class="button primary">Back to projects</a></li>
+  </ul>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Andrés Alvear · Electronics Engineer, M.Sc.</span>
+    <span><a href="mailto:andres.alvear5@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/andres-alvear-028bb01ba/">LinkedIn</a> · <a href="https://github.com/andriu5">GitHub</a> · <a href="radio/index.html">Radio guides</a></span>
+  </div>
+</footer>
+</body>
+</html>

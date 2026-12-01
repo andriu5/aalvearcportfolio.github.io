@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Andrés Alvear — Electronics Engineer, M.Sc. | FPGA/DSP · IC Verification · RF/SDR</title>
-<meta name="description" content="Andrés Alvear, electronics engineer (M.Sc., Universidad de Chile): FPGA/DSP for radio-telescope receivers, 8 years of chip synthesis and formal verification at Synopsys, Go and Python, and RF/SDR systems end to end." />
+<title>Andrés Alvear — Electronics Engineer, M.Sc. | Data Engineering · FPGA/DSP · RF/SDR</title>
+<meta name="description" content="Andrés Alvear, electronics engineer (M.Sc., Universidad de Chile): data pipelines with Python, PySpark, BigQuery and Airflow, FPGA/DSP for radio-telescope receivers, 8 years of chip synthesis and formal verification at Synopsys, and RF/SDR systems end to end." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" />
@@ -33,13 +33,13 @@
     <div>
       <p class="eyebrow">Electronics engineer · M.Sc. · Viña del Mar, Chile</p>
       <h1>Andrés Alvear</h1>
-      <p class="lead">Thirteen years <strong>from the antenna to the software</strong>: FPGA spectrometers for radio-telescope receivers at the <a href="https://labmwl.das.uchile.cl/">mm-Wave Lab UChile</a>, eight years of chip synthesis and formal verification at Synopsys, and a Go and Python simulation platform now used in materials research. Now building RF/SDR systems end to end.</p>
+      <p class="lead">Thirteen years building <strong>data and signal pipelines end to end</strong>: Python ETL and data-quality checks for nightly chip-verification builds at Synopsys, Airflow pipelines at Cognitiva, FPGA spectrometers for radio-telescope receivers at the <a href="https://labmwl.das.uchile.cl/">mm-Wave Lab UChile</a>, and now batch pipelines on Google Cloud with PySpark, BigQuery and Airflow.</p>
       <ul class="actions">
         <li><a class="btn primary" href="#work">See my work</a></li>
         <li><a class="btn" href="https://www.linkedin.com/in/andres-alvear-028bb01ba/">LinkedIn</a></li>
         <li><a class="btn" href="https://github.com/andriu5">GitHub</a></li>
       </ul>
-      <p class="status">Open to work: Software Engineering, Space, Defense · Available to work in Chile and to relocate to Spain</p>
+      <p class="status">Open to work: Data Engineering, Software Engineering, Space, Defense · Based in Chile: hybrid in Santiago or remote</p>
     </div>
     <figure class="spectrum">
       <svg viewBox="0 0 1000 336" role="img" aria-labelledby="spec-title">
@@ -59,7 +59,7 @@
 <section class="stats" aria-label="Highlights">
   <div class="wrap">
     <ul>
-      <li><b>13 years</b><span>from RF front-ends to production software</span></li>
+      <li><b>13 years</b><span>from RF front-ends to production data pipelines</span></li>
       <li><b>8 years</b><span>at Synopsys: chip synthesis, formal verification, team lead</span></li>
       <li><b>4 papers</b><span>in <i>A&amp;A</i>, SPIE and <i>Materials</i></span></li>
       <li><b>TRL 6</b><span>DegradIA, a platform now used by a research lab</span></li>
@@ -71,9 +71,27 @@
   <div class="wrap">
     <div class="section-head">
       <span class="num">01</span><h2>Selected work</h2>
-      <p>Three projects documented in depth: the challenge, how I reached the solution, my contribution and the results.</p>
+      <p>Four projects documented in depth: the challenge, how I reached the solution, my contribution and the results.</p>
     </div>
     <div class="cards">
+      <article class="card wide">
+        <a class="thumb space" href="case-gcp-retail.html"><img src="images/case_gcp_retail_dashboard.png" alt="Sales and inventory dashboard for Chile, Colombia and Peru built in Data Studio on BigQuery" loading="lazy" /></a>
+        <div class="body">
+          <p class="meta">2026 · Smart Data capstone · Google Cloud</p>
+          <h3><a href="case-gcp-retail.html">Multi-country retail data platform on GCP</a></h3>
+          <p>Sales and inventory pipeline for stores and e-commerce in Chile, Colombia and Peru: PySpark on serverless Spark, BigQuery staging-to-gold with an idempotent MERGE, data-quality gates and a Data Studio dashboard. Deployed and validated on Google Cloud.</p>
+          <ul class="facts">
+            <li><b>Validated on GCP:</b> gold tables matched the local simulator row for row, 6 of 6 quality checks passed and re-loading a day added no duplicates</li>
+            <li><b>Dirty data by design:</b> three SKU formats, duplicate sales and invalid dates, cleaned in PySpark or sent to quarantine instead of being dropped</li>
+            <li><b>Dashboard:</b> 3.55 M USD across three countries and 26 store-product pairs flagged for restocking</li>
+          </ul>
+          <ul class="chips"><li>PySpark</li><li>BigQuery</li><li>Airflow DAG</li><li>Data Studio</li></ul>
+          <div class="more-row">
+            <a class="more" href="case-gcp-retail.html">Read the case study →</a>
+            <a class="more" href="https://github.com/andriu5/gcp-retail-data-platform">Code on GitHub →</a>
+          </div>
+        </div>
+      </article>
       <article class="card">
         <a class="thumb" href="case-fmeco.html"><img src="images/case_fmeco_flow.svg" alt="Formality ECO validation pipeline diagram" loading="lazy" /></a>
         <div class="body">
@@ -116,6 +134,23 @@
             <li>A validated <b>ISDB-Tb recording</b> with measured OFDM parameters, turned into HDL testbench vectors</li>
           </ul>
           <a class="more" href="radio/index.html">Read the guides →</a>
+        </div>
+      </article>
+      <article class="card wide">
+        <a class="thumb cover space" href="https://github.com/andriu5/satellite-orbit-explorer"><img src="images/satellite_orbits_3d.png" alt="3D view of four orbits around the Earth: PULSAR-0 in low orbit, Galileo 29, the geostationary SES-5 and the inclined QZS-2" loading="lazy" /></a>
+        <div class="body">
+          <p class="meta">2026 · Space Career Week · GNSS Academy</p>
+          <h3><a href="https://github.com/andriu5/satellite-orbit-explorer">Satellite Orbit Explorer &amp; GNSS</a></h3>
+          <p>Two open projects that go from public orbital data to the sky over Chile: an orbit propagator for four orbital regimes, and an offline planetarium I use in the field to catch satellite passes.</p>
+          <ul class="facts">
+            <li><b>Satellite Orbit Explorer:</b> CelesTrak data for LEO, Galileo, GEO and QZSS satellites, propagated with Kepler over 24 h into ground tracks, speed profiles and Google Earth files</li>
+            <li><b>Seen from Chile:</b> azimuth, elevation and passes from the Concón dunes, matching all 12 SGP4 passes within 2&ndash;22 s</li>
+            <li><b>Satellite pass viewer:</b> stars, Sun, Moon and satellites in real time with Doppler, plus a recording checklist for every pass, all working offline</li>
+          </ul>
+          <div class="more-row">
+            <a class="more" href="https://github.com/andriu5/satellite-orbit-explorer">Orbit Explorer on GitHub →</a>
+            <a class="more" href="https://github.com/andriu5/satellite-pass-viewer">Pass viewer on GitHub →</a>
+          </div>
         </div>
       </article>
     </div>
@@ -167,7 +202,7 @@
     <div class="about-grid">
       <div>
         <p>I'm an electronics engineer with more than ten years across FPGA signal processing, chip verification and large-scale data analysis. My strength is combining high-performance software in Go and Python with RF digital signal processing, and I like owning a problem from the measurement to the tool that ships.</p>
-        <p>I led the technical work of Synopsys's Product Validation team in Chile and published research on radio-astronomy receivers in <i>Astronomy &amp; Astrophysics</i> and SPIE. Today I want to bring that experience to RF, SDR and space systems.</p>
+        <p>I led the technical work of Synopsys's Product Validation team in Chile and published research on radio-astronomy receivers in <i>Astronomy &amp; Astrophysics</i> and SPIE. Today I want to bring that experience to data engineering and to RF, SDR and space systems.</p>
         <h3 class="sub">Experience</h3>
         <ul class="timeline">
           <li><span class="when">2023&ndash;2026</span><div><b>Staff Engineer, Software &amp; Verification</b><span>Synopsys</span></div></li>
@@ -182,7 +217,7 @@
           <li><b>Education</b>M.Sc. in Electrical Engineering, Universidad de Chile (grade 7.0/7.0)<br />Electronic Civil Engineer, Pontificia Universidad Católica de Valparaíso<br />Exchange semester, Utah State University (2012)</li>
           <li><b>Teaching</b>Digital systems with Verilog (U. de Chile, 2017&ndash;2019) · Programming in Python (U. de Antofagasta, 2023)</li>
           <li><b>Languages</b>Spanish (native) · English (advanced, daily with teams in the US and India)</li>
-          <li><b>Certifications</b>Applied Data Science Program, MIT Professional Education (2022)</li>
+          <li><b>Certifications</b>Data Engineering and AI with GCP, Smart Data (2026)<br />Applied Data Science Program, MIT Professional Education (2022)</li>
         </ul>
         <h3 class="sub">Publications</h3>
         <ol class="pubs">
@@ -200,10 +235,10 @@
   <div class="wrap">
     <div class="section-head"><span class="num">03</span><h2>Skills</h2></div>
     <div class="skills">
+      <div class="skill"><h3>Data engineering</h3><ul class="chips"><li>PySpark · Spark SQL</li><li>BigQuery · SQL</li><li>Airflow</li><li>Cloud Storage · Dataproc</li><li>PostgreSQL · Firestore</li><li>Data quality · idempotent loads</li><li>Data Studio</li></ul></div>
+      <div class="skill"><h3>Software &amp; data science</h3><ul class="chips"><li>Go</li><li>Python</li><li>C · C++</li><li>TCL · Bash</li><li>Linux · Git · Docker</li><li>CI/CD · HPC (LSF)</li><li>NumPy · pandas</li><li>Machine learning · model validation</li></ul></div>
       <div class="skill"><h3>RF &amp; signal processing</h3><ul class="chips"><li>DSP</li><li>Heterodyne receivers</li><li>SDR · RTL-SDR</li><li>OFDM · ISDB-T</li><li>VNA · signal generator</li><li>AWR Microwave Office</li></ul></div>
-      <div class="skill"><h3>FPGA &amp; chip verification</h3><ul class="chips"><li>Verilog</li><li>VHDL</li><li>SystemVerilog</li><li>CASPER · Simulink</li><li>Formal equivalence</li><li>Fusion Compiler · VCS</li></ul></div>
-      <div class="skill"><h3>Software</h3><ul class="chips"><li>Go</li><li>Python</li><li>C · C++</li><li>TCL · Bash</li><li>Linux · Git · Docker</li><li>CI/CD · HPC (LSF)</li></ul></div>
-      <div class="skill"><h3>Data &amp; embedded</h3><ul class="chips"><li>NumPy · pandas</li><li>Model validation</li><li>Machine learning</li><li>STM32 · ESP8266</li><li>PIC32</li></ul></div>
+      <div class="skill"><h3>FPGA, chips &amp; embedded</h3><ul class="chips"><li>Verilog</li><li>VHDL</li><li>SystemVerilog</li><li>CASPER · Simulink</li><li>Formal equivalence</li><li>Fusion Compiler · VCS</li><li>STM32 · ESP8266 · PIC32</li></ul></div>
     </div>
   </div>
 </section>
@@ -211,8 +246,8 @@
 <section class="section contact" id="contact">
   <div class="wrap">
     <p class="eyebrow">04 · Contact</p>
-    <h2>Let's talk signals.</h2>
-    <p>I'm open to RF, SDR and signal-processing roles, and available to relocate to Spain. Email or LinkedIn is the fastest way to reach me.</p>
+    <h2>Let's talk data and signals.</h2>
+    <p>I'm open to data engineering, RF, SDR and signal-processing roles, and available to relocate to Spain. Email or LinkedIn is the fastest way to reach me.</p>
     <ul class="actions">
       <li><a class="btn primary" href="mailto:andres.alvear5@gmail.com">Email me</a></li>
       <li><a class="btn" href="https://www.linkedin.com/in/andres-alvear-028bb01ba/">LinkedIn</a></li>

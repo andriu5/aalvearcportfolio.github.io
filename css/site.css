@@ -136,6 +136,9 @@ h3.sub { font-size: 1.05rem; margin: 2.5rem 0 1rem; }
 .card h3 a { color: var(--ink); text-decoration: none; }
 .card p { color: var(--muted); font-size: .95rem; }
 .card .more { margin-top: auto; font-weight: 600; font-size: .95rem; text-decoration: none; }
+.card .more-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+.card .more-row .more { margin-top: 0; }
+.card .thumb.space { background: #05070d; }
 .card.wide { grid-column: 1 / -1; flex-direction: row; }
 .card.wide .thumb { aspect-ratio: auto; flex: 0 0 46%; border-bottom: 0; border-right: 1px solid var(--line); }
 .card ul.facts { padding-left: 1.1rem; margin: 0 0 1rem; color: var(--muted); font-size: .92rem; }

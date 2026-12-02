@@ -231,3 +231,39 @@ h3.sub { font-size: 1.05rem; margin: 2.5rem 0 1rem; }
   .case td { display: block; width: auto; padding: .4rem 1rem; }
   .case td:first-child { padding-top: .9rem; border-bottom: 0; }
 }
+
+/* 3D orbit viewer (orbits-3d.html) */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.viewer-page { overflow: hidden; }
+.viewer { position: relative; height: calc(100dvh - 65px); }
+.globe { position: absolute; inset: 0; background: #000; }
+.viewer-status { position: absolute; top: 40%; left: 50%; transform: translateX(-50%); z-index: 3;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; max-width: 90%; }
+.viewer-panel { position: absolute; top: 16px; left: 16px; z-index: 2; width: 320px; max-height: calc(100% - 140px); overflow-y: auto;
+  background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 16px; font-size: .9rem; backdrop-filter: blur(6px); }
+.viewer-panel summary { font-weight: 600; cursor: pointer; }
+.viewer-panel .back { display: inline-block; margin: .6rem 0 .2rem; font-size: .85rem; text-decoration: none; }
+.viewer-panel .utc { font-size: 1rem; margin: .4rem 0 .6rem; }
+.viewer-controls { display: flex; flex-wrap: wrap; gap: .4rem; }
+.viewer-controls button, .viewer-controls select { font: inherit; font-size: .85rem; padding: .35rem .6rem; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.viewer-panel .hint, .viewer-panel .data-note { color: var(--muted); font-size: .8rem; margin: .6rem 0; }
+.sat-list { list-style: none; padding: 0; margin: .4rem 0; }
+.sat-list li { border-top: 1px solid var(--line); padding: .5rem 0; }
+.sat-btn { display: flex; align-items: center; gap: .5rem; width: 100%; background: none; border: 0; padding: 0; color: var(--ink);
+  font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.sat-btn[aria-pressed="true"] .sat-name { color: var(--accent); }
+.sat-btn .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.sat-btn .sat-regime { margin-left: auto; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+.sat-live { display: grid; grid-template-columns: auto 1fr; gap: 0 .8rem; margin: .3rem 0 0 1.1rem; font-size: .8rem; }
+.sat-live dt { color: var(--muted); }
+.sat-live dd { margin: 0; font-family: var(--mono); }
+.viewer-toggles { display: flex; flex-wrap: wrap; gap: .3rem 1rem; border-top: 1px solid var(--line); padding-top: .6rem; font-size: .85rem; }
+@media (max-width: 640px) {
+  .viewer { height: calc(100dvh - 100px); }
+  .viewer-panel { top: 8px; left: 8px; right: 8px; width: auto; max-height: 55%; }
+  .viewer-panel:not([open]) { max-height: none; }
+}
+.case .image.main.square { background: #05070d; }
+.case .image.main.square img { width: auto; max-width: 100%; max-height: 480px; margin: 0 auto; }

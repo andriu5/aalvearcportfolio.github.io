@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Satellite Orbit Explorer &amp; GNSS | Andrés Alvear</title>
+<meta name="description" content="Project: a Kepler orbit propagator for four orbital regimes with ground tracks, Google Earth files and a 3D viewer, extended with passes seen from Chile and checked against SGP4." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">AA</span>Andrés Alvear</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work"><span class="num">01</span>Work</a>
+      <a href="index.html#about"><span class="num">02</span>About</a>
+      <a href="index.html#skills"><span class="num">03</span>Skills</a>
+      <a href="index.html#contact"><span class="num">04</span>Contact</a>
+    </nav>
+    <div class="icon-links">
+      <a href="https://www.linkedin.com/in/andres-alvear-028bb01ba/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="https://github.com/andriu5" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="case">
+  <a class="back" href="index.html#work">← All projects</a>
+  <header class="major">
+    <span class="date">2026 · Space Career Week · GNSS Academy</span>
+    <h1>Satellite Orbit Explorer &amp; GNSS</h1>
+    <p>From a handful of public orbital numbers to four satellites moving around the Earth, and then to the passes I could receive with an antenna in Chile.</p>
+  </header>
+
+  <a class="image main square" href="orbits-3d.html"><img src="images/satellite_orbits_3d.png" alt="3D view of four orbits around the Earth: PULSAR-0 in low orbit, Galileo 29, the geostationary SES-5 and the inclined QZS-2" /></a>
+  <ul class="actions special">
+    <li><a class="button primary" href="orbits-3d.html">Explore the 24 hours in 3D</a></li>
+    <li><a class="button" href="https://github.com/andriu5/satellite-orbit-explorer">Orbit Explorer on GitHub</a></li>
+    <li><a class="button" href="https://github.com/andriu5/satellite-pass-viewer">Pass viewer on GitHub</a></li>
+  </ul>
+
+  <h2>At a glance</h2>
+  <div class="table-wrapper">
+    <table class="summary">
+      <tbody>
+        <tr><td><b>Challenge</b></td><td>Go from raw orbital data published by CelesTrak to positions, ground tracks and 3D views, for one satellite in each orbital regime, over a full day.</td></tr>
+        <tr><td><b>Approach</b></td><td>My own Kepler propagator in Python: 17,281 positions per satellite every 5 s, rotated to the Earth-fixed frame; then a local East-North-Up frame to compute what a station in Chile sees.</td></tr>
+        <tr><td><b>My contribution</b></td><td>The whole chain: parsing, propagation, frames, plots, Google Earth files, the extra observer analysis, its check against SGP4, and an offline pass viewer for the field.</td></tr>
+        <tr><td><b>Results</b></td><td>Speeds match the orbital report to 0.001 km/s; the observer model finds the same 12 passes as SGP4, with culmination within 2&ndash;22 s.</td></tr>
+        <tr><td><b>Skills</b></td><td>Orbital mechanics, reference frames (ECI, ECEF, ENU), Python and NumPy, verification against an independent model, KML and CesiumJS.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Why I built it</h2>
+  <p>Space Career Week 2026, organised by GNSS Academy, was two weeks on orbits, GNSS and space careers, with a challenge after every session. The third challenge asked us to start from raw public orbital data and end with something anyone can see and understand.</p>
+  <p>I wanted to build that whole chain myself, and then go one step further than the workshop: use the same math to predict when satellites pass over Chile, and receive them with my <a href="radio/index.html">RTL-SDR station</a>.</p>
+
+  <h2>What it does, in plain words</h2>
+  <ul>
+    <li><b>Reads the orbit.</b> CelesTrak publishes, for every tracked satellite, a few numbers that describe its orbit: its size, its shape, its tilt, and where the satellite was at a given instant.</li>
+    <li><b>Moves the satellite forward in time.</b> With Kepler's equation it computes the satellite's position every 5 seconds for 24 hours, starting on 10 November 2026 at 00:00 UTC.</li>
+    <li><b>Lets the Earth turn underneath.</b> While the satellite flies, the planet rotates. Rotating each position into the Earth-fixed frame gives the point on the ground directly below it.</li>
+    <li><b>Shows the results.</b> Ground tracks on a world map, speed charts, a text report, Google Earth files and the <a href="orbits-3d.html">3D viewer</a> of this page.</li>
+  </ul>
+
+  <h2>Four satellites, four ways to orbit</h2>
+  <p>One satellite from each of the main orbital regimes, so they can be compared side by side. The colours match the charts and the 3D viewer.</p>
+  <div class="table-wrapper">
+    <table class="summary">
+      <tbody>
+        <tr><td><b>PULSAR-0</b><br />LEO</td><td>500&ndash;506 km high, one orbit every 1 h 35 min, 7.61 km/s. Close to the Earth and passing over the poles.</td></tr>
+        <tr><td><b>Galileo 29</b><br />MEO</td><td>23,220 km high, one orbit every 14 h 05 min, 3.67 km/s. Part of Galileo, Europe's satellite navigation system.</td></tr>
+        <tr><td><b>SES-5</b><br />GEO</td><td>35,790 km high, one orbit every 23 h 56 min, 3.07 km/s. It turns exactly as fast as the Earth, so it hangs over the same spot, near 5° E.</td></tr>
+        <tr><td><b>QZS-2</b><br />IGSO</td><td>32,650&ndash;38,935 km high, one orbit every 23 h 56 min, 2.85&ndash;3.31 km/s. Part of Japan's QZSS navigation system, on a tilted and slightly stretched orbit.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Reading the map: ground tracks</h2>
+  <a class="image main" href="images/soe_ground_tracks.png"><img src="images/soe_ground_tracks.png" alt="Ground tracks of the four satellites over 24 hours on a world map" loading="lazy" /></a>
+  <p>A ground track is the line drawn on the map by the point directly below the satellite. The same day gives four very different pictures:</p>
+  <ul>
+    <li><b>Blue, low orbit:</b> about 15 laps a day. In each lap the Earth turns about 24° underneath, so every pass lands further west, and in one day it covers almost the whole planet.</li>
+    <li><b>Orange, Galileo:</b> a slow, wide wave that reaches 55° north and south. From that height each satellite sees a huge part of the Earth, so a few dozen of them cover the world.</li>
+    <li><b>Green, geostationary:</b> a single dot on the equator at 5° E. It never moves relative to the ground, which is why satellite dishes can stay fixed.</li>
+    <li><b>Red, QZS-2:</b> a figure eight. Same period as the geostationary one, but its tilted orbit swings it north and south, and the small northern loop is where it lingers high over Japan.</li>
+  </ul>
+
+  <h2>Closer means faster</h2>
+  <a class="image main" href="images/soe_velocity.png"><img src="images/soe_velocity.png" alt="Orbital speed of each satellite over 24 hours" loading="lazy" /></a>
+  <p>The lower the orbit, the faster a satellite must fly to stay up: 7.61 km/s in low orbit, 3.67 km/s for Galileo and 3.07 km/s for the geostationary one. The first three curves barely change, because those orbits are almost circles. QZS-2 really does change, from 2.85 to 3.31 km/s: its orbit is stretched (eccentricity 0.075), so it speeds up near the Earth and slows down far from it, as Kepler described for the planets.</p>
+
+  <h2>Seen from Chile</h2>
+  <p>The workshop works in global frames. I added the view from the ground: from a public site at the Concón dunes, I rotate each line of sight into the local East-North-Up frame to get the azimuth and elevation of the satellite, with a 10° mask.</p>
+  <a class="image main" href="images/soe_sky_plot.png"><img src="images/soe_sky_plot.png" alt="Sky plot of the passes over the Concón dunes and elevation against time for the ISS and the Meteor M2-3 and M2-4 satellites" loading="lazy" /></a>
+  <ul>
+    <li><b>Checks with known geometry:</b> a satellite at the zenith gives 90°, a geostationary satellite at 5° E seen from (0°, 5° E) gives 90°, the antipode gives −90°. SES-5 seen from Concón sits low in the east-northeast, at azimuth 82.6° and elevation 2.6°.</li>
+    <li><b>Checked against SGP4:</b> over 24 hours, for the ISS and the Meteor M2-3 and M2-4 weather satellites, my model finds 12 passes above 10°. Skyfield, using SGP4 and a WGS84 observer, finds the same 12, with culmination within 2&ndash;22 s and maximum elevation within ±2°.</li>
+    <li><b>The one that disagrees:</b> a high ISS pass 7.5 hours after its epoch, at 43.9° against 51.4°. In low orbit, after a few hours, the missing Earth flattening and drag start to show.</li>
+  </ul>
+
+  <h2>From prediction to antenna</h2>
+  <p>Predicting passes is only useful if you can catch them. With pass predictions for my sites, checked against n2yo.com, I received my first <a href="radio/06-home-passes-lna.html">Meteor M2-4 weather image</a> and <a href="radio/07-iss-sstv.html">SSTV slides from the ISS</a>, both documented in my RTL-SDR guides.</p>
+  <p>Then I packed that workflow into an offline pass viewer for the field: the sky from the station, with stars, the Sun, the Moon and the satellites in real time, the Doppler shift on the downlink, and a checklist for each pass with the dipole length and orientation and the recording command. Online it downloads fresh orbital elements from CelesTrak and computes the passes in the browser with SGP4; in the field, with no internet, it opens with a double click and uses passes precomputed in Python. Both give the same passes, within seconds.</p>
+
+  <h2>Honest limitations</h2>
+  <p>This is a teaching model, not a precision orbit predictor. It treats the Earth as a perfect sphere and ignores drag and the pull of the Sun and the Moon. That works well for a single day, but errors grow with time from each data epoch. QZS-2's data was already 24 days old, so its trajectory is a good example of why the age of the data matters. For real pass planning the viewer uses SGP4, the model these elements were fitted for.</p>
+
+  <h2>What I learned</h2>
+  <ul>
+    <li>How CelesTrak's orbital data maps to the classical orbital elements, and why the age of each record matters.</li>
+    <li>Solving Kepler's equation and moving between three frames: inertial, Earth-fixed and the observer's local frame. Small details count, such as using <code>atan2</code> so the azimuth keeps its quadrant.</li>
+    <li>Checking a model the way I checked tools at Synopsys: first against cases with a known answer, then against an independent model, and keeping the case that disagrees instead of hiding it.</li>
+    <li>Writing each requirement so it can be verified by test, analysis or inspection. Doing that, I found that two slides of the workshop disagreed on the time step and on the sign of the Earth rotation.</li>
+  </ul>
+
+  <ul class="actions special">
+    <li><a href="case-degradia.html" class="button">Previous case: DegradIA</a></li>
+    <li><a href="orbits-3d.html" class="button primary">Explore in 3D</a></li>
+  </ul>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Andrés Alvear · Electronics Engineer, M.Sc.</span>
+    <span><a href="mailto:andres.alvear5@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/andres-alvear-028bb01ba/">LinkedIn</a> · <a href="https://github.com/andriu5">GitHub</a> · <a href="radio/index.html">Radio guides</a></span>
+  </div>
+</footer>
+</body>
+</html>

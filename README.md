@@ -8,13 +8,15 @@ Project portfolio of Andrés Alvear, an electronics engineer (M.Sc., Universidad
 
 ### Case studies
 
-Three projects documented in depth: the challenge, how I reached the solution, my contribution, results, and lessons learned.
+Five projects documented in depth: the challenge, how I reached the solution, my contribution, results, and lessons learned.
 
 | Case study | Period | In one line |
 | --- | --- | --- |
 | [MINI Radio Telescope Digital Spectrometer](case-mini.html) | 2015–2016 · Universidad de Chile | FPGA back-end that separates the sidebands of an 80–116 GHz receiver: over 40 dB of rejection, double the bandwidth, and first light on the Orion Nebula. |
 | [Automated Validation of Formality ECO](case-fmeco.html) | 2023–2026 · Synopsys | Validation of every nightly build with Python ETL, an HPC farm and an AI agent; review time per cycle went from a full day to minutes. |
 | [DegradIA: Corrosion Prediction](case-degradia.html) | 2025 · Universidad de Antofagasta | Go and Python platform that simulates steel corrosion in molten salt, validated against SEM-EDS (R² = 0.97) and used at CDEA. |
+| [Multi-country Retail Data Platform on GCP](case-gcp-retail.html) | 2026 · Smart Data capstone | Sales and inventory platform for Chile, Colombia and Peru on Google Cloud, with PySpark, BigQuery, Airflow and Data Studio. |
+| [Satellite Orbit Explorer & GNSS](case-soe.html) | 2026 · Space Career Week, GNSS Academy | Kepler propagation of four orbital regimes with ground tracks and a [3D viewer](orbits-3d.html), plus passes seen from Chile checked against SGP4. Code: [satellite-orbit-explorer](https://github.com/andriu5/satellite-orbit-explorer) and [satellite-pass-viewer](https://github.com/andriu5/satellite-pass-viewer). |
 
 ### Data Science
 
@@ -52,7 +54,7 @@ It is a static site with no build step. From the repository root:
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000>. Most pages also work by double-clicking the file, but the 3D orbit viewer (`orbits-3d.html`) needs the server: opened as a file, the browser blocks the CesiumJS workers that draw the globe.
 
 ## Credits
 
